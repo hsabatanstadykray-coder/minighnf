@@ -20,6 +20,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Check web app JavaScript syntax
+        run: node --check app.js
       - name: Copy web app into Android assets
         run: |
           mkdir -p android/app/src/main/assets
