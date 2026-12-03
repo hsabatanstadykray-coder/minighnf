@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.gradle/
+build/
+android/app/build/
+node_modules/
