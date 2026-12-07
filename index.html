@@ -2,21 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1220"><meta name="description" content="MiniGHNF — ارفع مشاريعك إلى GitHub وابنِ ملفات APK بسهولة">
+  <meta name="theme-color" content="#07111d"><meta name="description" content="شاهد قنواتك الفضائية المباشرة مع مشغل فيديو احترافي">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>MiniGHNF — مدير المشاريع</title><link rel="stylesheet" href="styles.css">
+  <title>فضائي — البث المباشر</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar"><button class="brand" data-page="home"><span class="brand-icon">🔧</span><span>MiniGHNF<small>مدير مشاريع GitHub</small></span></button><button class="avatar" id="profileBtn" aria-label="الحساب">؟</button></header>
+    <header class="topbar"><button class="brand" data-action="home"><span class="brand-icon">◉</span><span>فضائي<small>قنواتك المباشرة في مكان واحد</small></span></button><button class="avatar" id="refreshBtn" aria-label="تحديث القنوات" title="تحديث القنوات">↻</button></header>
     <main id="page" aria-live="polite"></main>
-    <nav class="bottom-nav" aria-label="التنقل"><button data-page="settings"><span>⚙</span><small>الإعدادات</small></button><button data-page="netlify"><span>◉</span><small>Netlify</small></button><button data-page="home" class="selected"><span>⌂</span><small>الرئيسية</small></button></nav>
+    <nav class="bottom-nav" aria-label="التنقل"><button data-page="favorites"><span>♡</span><small>مفضلتي</small></button><button data-page="channels"><span>▦</span><small>القنوات</small></button><button data-page="home" class="selected"><span>▶</span><small>الرئيسية</small></button></nav>
   </div>
   <div id="toast" class="toast" role="status"></div>
-  <dialog id="dialog"></dialog>
-  <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
-  <input id="zipInput" type="file" accept=".zip,application/zip" hidden>
-  <input id="netlifyFolder" type="file" webkitdirectory directory multiple hidden>
-  <input id="netlifyZip" type="file" accept=".zip,application/zip" hidden>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="app.js"></script>
+  <dialog id="playerDialog" class="player-dialog"><div id="playerContent"></div></dialog>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" crossorigin="anonymous"></script><script src="https://cdn.dashjs.org/v4.7.4/dash.all.min.js" crossorigin="anonymous"></script><script src="app.js"></script>
 </body></html>

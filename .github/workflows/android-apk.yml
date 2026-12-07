@@ -1,4 +1,4 @@
-name: Build MiniGHNF APK
+name: Build Fadaei TV APK
 on:
   push:
     branches: [main, master]
@@ -25,19 +25,23 @@ jobs:
       - name: Copy web app into Android assets
         run: |
           mkdir -p android/app/src/main/assets
-          cp index.html styles.css app.js manifest.webmanifest icon.svg android/app/src/main/assets/
+          cp index.html styles.css app.js manifest.webmanifest icon.svg channels.json sw.js android/app/src/main/assets/
       - name: Build debug APK
         run: gradle -p android assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: minighnf-debug-apk
+          name: fadaei-tv-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish APK release
+      - name: Package app ZIP
+        run: zip -rq "$RUNNER_TEMP/fadaei-tv.zip" . -x '.git/*' 'android/.gradle/*' 'android/app/build/*' 'android/app/src/main/assets/*'
+      - name: Publish app release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: MiniGHNF APK build ${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Fadaei TV build ${{ github.run_number }}
+          files: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            ${{ runner.temp }}/fadaei-tv.zip
           generate_release_notes: true

@@ -21,10 +21,14 @@ public class MainActivity extends Activity {
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setAllowFileAccess(true);
+        webView.getSettings().setAllowFileAccessFromFileURLs(true);
+        webView.getSettings().setAllowUniversalAccessFromFileURLs(true);
+        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        webView.getSettings().setMixedContentMode(android.webkit.WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                if ("https".equals(uri.getScheme()) && !"cdnjs.cloudflare.com".equals(uri.getHost()) && !"fonts.googleapis.com".equals(uri.getHost()) && !"fonts.gstatic.com".equals(uri.getHost())) {
+                if (request.isForMainFrame() && "https".equals(uri.getScheme()) && !"cdnjs.cloudflare.com".equals(uri.getHost()) && !"fonts.googleapis.com".equals(uri.getHost()) && !"fonts.gstatic.com".equals(uri.getHost())) {
                     startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     return true;
                 }
